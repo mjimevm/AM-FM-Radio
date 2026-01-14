@@ -1,7 +1,7 @@
 
 // Espacio para importar JUnit
 
-public class Main1 {
+public class CUI {
     public static void main(String[] args) {
     }
 }
