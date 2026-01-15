@@ -71,9 +71,11 @@ public class CarRadioA implements IRadio {
     }
 
     @Override
-    public void saveStation(int position) {
+    public void saveStation(int position, StationValue station) {
+        type type = station.stationType;
         if (position >= 1 && position <= 12) {
-            savedStations.put(position, new StationValue(type, frequency));
+            station = new StationValue(type, frequency);
+            savedStations.put(position, station);
         }
     }
 
@@ -86,5 +88,10 @@ public class CarRadioA implements IRadio {
             type = station.type;
             frequency = station.frequency;
         }
+    }
+
+    @Override
+    public Map<Integer, StationValue> getSavedStations() {
+        return savedStations;
     }
 }
