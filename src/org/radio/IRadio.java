@@ -1,3 +1,5 @@
+package org.radio;
+
 import java.util.Map;
 
 public interface IRadio {

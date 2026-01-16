@@ -1,10 +1,10 @@
-import java.util. Scanner;
+package org.radio;
 
-// Espacio para importar JUnit
+import java.util. Scanner;
 
 public class CUI {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System. in);
+        Scanner teclado = new Scanner(System.in);
         
         // FOR TESTING PURPOSES, YOU CAN SWITCH BETWEEN IMPLEMENTATIONS HERE
         IRadio radio = new CarRadioA();
@@ -25,58 +25,56 @@ public class CUI {
             System.out. println("9. Salir");
             System.out.print("Seleccione una opción:  ");
             
-            int option = scanner.nextInt();
+            int option = teclado.nextInt();
             
             switch (option) {
                 case 1:
                     radio.turnOn();
-                    System.out.println("Radio encendido");
+                    System.out.println("\nRadio encendido");
                     break;
                 case 2:
                     radio.toggleStationType();
-                    System.out.println("Tipo de estación cambiado");
+                    System.out.println("\nTipo de estación cambiado");
                     break;
                 case 3:
                     radio. goForward();
-                    System.out.println("Avanzando en el dial");
+                    System.out.println("\nAvanzando en el dial");
                     break;
                 case 4:
                     radio.goBackwards();
-                    System.out. println("Retrocediendo en el dial");
+                    System.out.println("\nRetrocediendo en el dial");
                     break;
                 case 5:
-                    System.out.print("Ingrese posición (1-12): ");
-                    int savePos = scanner.nextInt();
+                    System.out.print("\nIngrese posición (1-12): ");
+                    int savePos = teclado.nextInt();
                     radio.saveStation(radio.getCurrentStation(), savePos);
                     System.out. println("Emisora guardada en posición " + savePos);
                     break;
                 case 6:
-                    System.out.print("Ingrese posición (1-12): ");
-                    int selectPos = scanner.nextInt();
+                    System.out.print("\nIngrese posición (1-12): ");
+                    int selectPos = teclado.nextInt();
                     radio.selectStation(selectPos);
                     System.out.println("Emisora seleccionada");
                     break;
                 case 7:
                     radio.turnOff();
-                    System.out.println("Radio apagado");
+                    System.out.println("\nRadio apagado");
                     break;
                 case 8:
                     StationValue current = radio.getCurrentStation();
                     if (current != null) {
-                        System.out.println("Estación actual: " + current);
+                        System.out.println("\nEstación actual: " + current);
                     } else {
-                        System.out. println("Radio apagado");
+                        System.out.println("\nRadio apagado");
                     }
                     break;
                 case 9:
                     exit = true;
-                    System.out.println("Saliendo...");
+                    System.out.println("\nHas salido del sistema");
                     break;
                 default:
-                    System.out.println("Opción inválida");
+                    System.out.println("\nOpción inválida");
             }
         }
-        
-        scanner. close();
     }
 }

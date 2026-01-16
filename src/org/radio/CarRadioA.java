@@ -1,11 +1,13 @@
+package org.radio;
+
 import java.util.HashMap;
 import java.util.Map;
 
 public class CarRadioA implements IRadio {
     private boolean isOn = false;
-    private String type = "FM";
+    private Type stationType = Type.FM;
     private double frequency = 102.5;
-    private Map<Integer, StationValue> savedStations = new HashMap<>();
+    private final Map<Integer, StationValue> savedStations = new HashMap<>();
 
     @Override
     public void turnOn() {
@@ -19,28 +21,32 @@ public class CarRadioA implements IRadio {
 
     @Override
     public void toggleStationType() {
-        if (!isOn) return;
-        
-        if (type. equals("FM")) {
-            type = "AM";
+        if (!isOn) {
+            System.out.println("Radio is off");
+            return;
+        }
+        if (stationType == Type.FM) {
+            stationType = Type.AM;
             frequency = 530;
         } else {
-            type = "FM";
+            stationType = Type.FM;
             frequency = 87.9;
         }
     }
 
     @Override
     public StationValue getCurrentStation() {
-        if (!isOn) return null;
-        return new StationValue(type, frequency);
+        if (!isOn) {
+            return null;
+        }
+        return new StationValue(stationType, frequency);
     }
 
     @Override
     public void goForward() {
         if (!isOn) return;
-        
-        if (type.equals("FM")) {
+
+        if (stationType == Type.FM) {
             frequency += 0.2;
             if (frequency > 107.9) {
                 frequency = 87.9;
@@ -56,8 +62,8 @@ public class CarRadioA implements IRadio {
     @Override
     public void goBackwards() {
         if (!isOn) return;
-        
-        if (type. equals("FM")) {
+
+        if (stationType == Type.FM) {
             frequency -= 0.2;
             if (frequency < 87.9) {
                 frequency = 107.9;
@@ -71,27 +77,26 @@ public class CarRadioA implements IRadio {
     }
 
     @Override
-    public void saveStation(int position, StationValue station) {
-        type type = station.stationType;
-        if (position >= 1 && position <= 12) {
-            station = new StationValue(type, frequency);
-            savedStations.put(position, station);
-        }
-    }
-
-    @Override
     public void selectStation(int position) {
-        if (!isOn) return;
-        
-        StationValue station = savedStations. get(position);
-        if (station != null) {
-            type = station.type;
-            frequency = station.frequency;
+        if (!isOn) {
+            return;
+        }
+        if (position >= 1 && position <= 12 && savedStations.containsKey(position)) {
+            StationValue selectedStation = savedStations.get(position);
+            frequency = selectedStation.getFrequency();
+            stationType = selectedStation.getStationType();
         }
     }
 
     @Override
     public Map<Integer, StationValue> getSavedStations() {
         return savedStations;
+    }
+
+    @Override
+    public void saveStation(StationValue station, int position) {
+        if (position >= 1 && position <= 12) {
+            savedStations.put(position, new StationValue(station.getStationType(), station.getFrequency()));
+        }
     }
 }
