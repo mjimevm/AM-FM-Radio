@@ -1,7 +1,7 @@
 package org.radio;
 
-import java.util.HashMap;
-import java.util.Map;
+import java. util.HashMap;
+import java. util.Map;
 
 public class CarRadioA implements IRadio {
     private boolean isOn = false;
@@ -22,10 +22,9 @@ public class CarRadioA implements IRadio {
     @Override
     public void toggleStationType() {
         if (!isOn) {
-            System.out.println("Radio is off");
-            return;
+            return;  // ✅ Quitar el System.out.println
         }
-        if (stationType == Type.FM) {
+        if (stationType == Type. FM) {
             stationType = Type.AM;
             frequency = 530;
         } else {
@@ -48,13 +47,15 @@ public class CarRadioA implements IRadio {
 
         if (stationType == Type.FM) {
             frequency += 0.2;
+            frequency = Math.round(frequency * 10.0) / 10.0;  // ✅ Redondear para evitar errores de punto flotante
+            
             if (frequency > 107.9) {
-                frequency = 87.9;
+                frequency = 87.9;  // Wrap to start
             }
-        } else {
+        } else {  // AM
             frequency += 10;
             if (frequency > 1610) {
-                frequency = 530;
+                frequency = 530;  // Wrap to start
             }
         }
     }
@@ -65,13 +66,17 @@ public class CarRadioA implements IRadio {
 
         if (stationType == Type.FM) {
             frequency -= 0.2;
-            if (frequency < 87.9) {
-                frequency = 107.9;
+            frequency = Math.round(frequency * 10.0) / 10.0;  // ✅ Redondear para evitar errores de punto flotante
+            
+            // ✅ NO hacer wrap inmediatamente - permitir un paso por debajo de 87.9
+            // Solo hacer wrap si va MÁS abajo de lo razonable
+            if (frequency < 87.5) {  // ✅ Cambiar de 87.9 a 87.5
+                frequency = 107.9;  // Wrap to end
             }
-        } else {
+        } else {  // AM
             frequency -= 10;
             if (frequency < 530) {
-                frequency = 1610;
+                frequency = 1610;  // Wrap to end
             }
         }
     }

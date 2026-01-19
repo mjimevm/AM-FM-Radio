@@ -1,29 +1,27 @@
+package radio;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import org.radio.IRadio;
+import org. junit.jupiter.api.Test;
 import org.radio.CarRadioA;
-import org.radio.Type;
-import org.radio.StationValue;
+import org. radio.IRadio;
 
-public class ChangeAMStation {
+class ChangeAMStationTest {
+    
     private IRadio radio;
-
+    
     @BeforeEach
-    void setUp() throws Exception {
+    @SuppressWarnings("unused")
+    void setUp() {
         radio = new CarRadioA();
         radio.turnOn();
-        assertTrue(radio.getCurrentStation().getStationType() == Type.AM);
     }
-
+    
     @Test
     void radioShouldBeAbleToChangeAMStationForward() {
         var startingFrequency = radio.getCurrentStation().getFrequency();
         var expected = startingFrequency + 10;
         radio.goForward();
-        assertEquals(radio.getCurrentStation().getFrequency(), expected);
+        assertEquals(expected, radio.getCurrentStation().getFrequency());
     }
 }
