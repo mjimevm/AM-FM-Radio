@@ -1,6 +1,6 @@
 package org.radio;
 
-import java.util. Scanner;
+import java.util.Scanner;
 
 public class CUI {
     public static void main(String[] args) {
@@ -37,7 +37,7 @@ public class CUI {
                     System.out.println("\nTipo de estación cambiado");
                     break;
                 case 3:
-                    radio. goForward();
+                    radio.goForward();
                     System.out.println("\nAvanzando en el dial");
                     break;
                 case 4:
@@ -48,10 +48,25 @@ public class CUI {
                     System.out.print("\nIngrese posición (1-12): ");
                     int savePos = teclado.nextInt();
                     radio.saveStation(radio.getCurrentStation(), savePos);
+                    // Validar posicion
+                    if (savePos > 12 || savePos < 1) {
+                        System.out.println("Inválido. Solo se permiten números entre 1 y 12.");
+                        break;
+                    } 
                     System.out. println("Emisora guardada en posición " + savePos);
                     break;
                 case 6:
-                    System.out.print("\nIngrese posición (1-12): ");
+                    if (radio.getSavedStations().isEmpty()) {
+                        System.out.println("\nNo hay emisoras guardadas");
+                        break;
+                    }
+                    System.out.println("\nIngrese posición (1-12): ");
+                    for (int i = 1; i <= 12; i++) {
+                        StationValue itemSV = radio.getSavedStations().get(i);
+                        if (itemSV != null) {
+                            System.out.println(i + ": " + itemSV);
+                        }
+                    }
                     int selectPos = teclado.nextInt();
                     radio.selectStation(selectPos);
                     System.out.println("Emisora seleccionada");

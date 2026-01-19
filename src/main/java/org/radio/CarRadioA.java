@@ -5,8 +5,8 @@ import java.util.Map;
 
 public class CarRadioA implements IRadio {
     private boolean isOn = false;
-    private Type stationType = Type.FM;
-    private double frequency = 102.5;
+    private Type stationType = Type.AM;
+    private double frequency = 530;
     private final Map<Integer, StationValue> savedStations = new HashMap<>();
 
     @Override
@@ -90,7 +90,7 @@ public class CarRadioA implements IRadio {
 
     @Override
     public Map<Integer, StationValue> getSavedStations() {
-        return savedStations;
+        return new HashMap<>(savedStations);
     }
 
     @Override

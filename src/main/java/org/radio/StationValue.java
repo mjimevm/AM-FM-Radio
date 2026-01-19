@@ -11,6 +11,11 @@ public class StationValue {
     public Double getFrequency() {
         return frequency;
     }
+    @Override
+    public String toString() {
+        String typeString = (stationType == Type.AM) ? "AM" : "FM";
+        return String.format("%.1f %s", frequency, typeString);
+    }
     // AM o FM
     Type stationType;
     // 205.2
