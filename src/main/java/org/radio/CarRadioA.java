@@ -22,7 +22,7 @@ public class CarRadioA implements IRadio {
     @Override
     public void toggleStationType() {
         if (!isOn) {
-            return;  // ✅ Quitar el System.out.println
+            return;
         }
         if (stationType == Type. FM) {
             stationType = Type.AM;
@@ -47,7 +47,7 @@ public class CarRadioA implements IRadio {
 
         if (stationType == Type.FM) {
             frequency += 0.2;
-            frequency = Math.round(frequency * 10.0) / 10.0;  // ✅ Redondear para evitar errores de punto flotante
+            frequency = Math.round(frequency * 10.0) / 10.0;
             
             if (frequency > 107.9) {
                 frequency = 87.9;  // Wrap to start
@@ -66,11 +66,9 @@ public class CarRadioA implements IRadio {
 
         if (stationType == Type.FM) {
             frequency -= 0.2;
-            frequency = Math.round(frequency * 10.0) / 10.0;  // ✅ Redondear para evitar errores de punto flotante
+            frequency = Math.round(frequency * 10.0) / 10.0;
             
-            // ✅ NO hacer wrap inmediatamente - permitir un paso por debajo de 87.9
-            // Solo hacer wrap si va MÁS abajo de lo razonable
-            if (frequency < 87.5) {  // ✅ Cambiar de 87.9 a 87.5
+            if (frequency < 87.5) {  // change to 87.5 to test wrap-around
                 frequency = 107.9;  // Wrap to end
             }
         } else {  // AM
