@@ -129,7 +129,7 @@ src/
 
 ## Licencia
 
-Proyecto académico - Universidad
+Proyecto académico - Universidad Del Valle De Guatemala
 
 ## Autores
 
