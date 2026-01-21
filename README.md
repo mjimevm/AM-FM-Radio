@@ -87,7 +87,7 @@ src/
 │   ├── CarRadioA.java        # Implementación del radio
 │   ├── StationValue.java     # Modelo de emisora
 │   ├── Type.java             # Enum AM/FM
-���   └── CUI.java              # Interfaz de usuario
+         └── CUI.java              # Interfaz de usuario
 └── test/java/radio/
     ├── AMWrapAroundTest.java
     ├── ChangeFMStationTest.java
@@ -122,10 +122,10 @@ src/
 
 ## Tests Incluidos
 
-- ✓ Cambio de estación AM
-- ✓ Cambio de estación FM (avanzar/retroceder)
-- ✓ Wrap-around de frecuencias AM (530 ↔ 1610)
-- ✓ Guardar y seleccionar emisoras
+-  Cambio de estación AM
+-  Cambio de estación FM (avanzar/retroceder)
+-  Wrap-around de frecuencias AM (530 ↔ 1610)
+-  Guardar y seleccionar emisoras
 
 ## Licencia
 
