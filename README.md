@@ -52,7 +52,7 @@ mvn test -Dtest=ChangeFMStationTest
 
 Los reportes se generan en:  `target/surefire-reports/`
 
-## 📖 Uso
+## Uso
 
 Al ejecutar la aplicación, verás un menú interactivo: 
 
