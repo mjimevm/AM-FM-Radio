@@ -1,3 +1,7 @@
+// Universidad del Valle de Guatemala
+// Algoritmos y Estructuras de Datos
+// Jimena Vásquez y Alejandro Sagastume
+
 package org.radio;
 
 import java.util.Scanner;
@@ -7,6 +11,8 @@ public class CUI {
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System. in)) {
             IRadio radio = new CarRadioA();
+            // IRadio radio = new CarRadioB(); COMPATIBLE
+            // IRadio radio = new CarRadioC(); NO COMPATIBLE
             boolean running = true;
             
             while (running) {
@@ -16,7 +22,7 @@ public class CUI {
                 switch (opcion) {
                     case 1:
                         radio.turnOn();
-                        System.out.println("Radio encendido");
+                        System.out.println("Radio encendido"); // Con CarRadioA inicia en AM 530
                         mostrarEstado(radio);
                         break;
                         
@@ -44,7 +50,16 @@ public class CUI {
                         break;
                         
                     case 6:
-                        System. out.print("Numero de boton (1-12): ");
+                        System. out.println("Numero de boton (1-12): ");
+                        // Se despliega la lista de estaciones guardadas
+                        for (int i = 1; i <= 12; i++) {
+                            StationValue itemSV = radio.getSavedStations().get(i);
+                            if (itemSV != null) {
+                                System.out.println(i + ": " + itemSV);      
+                            } else {
+                                System.out.println(i + ": Vacío");
+                            }
+                        }
                         int seleccion = scanner.nextInt();
                         radio.selectStation(seleccion);
                         mostrarEstado(radio);
